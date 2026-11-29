@@ -14,8 +14,14 @@ cc_library_shared {
     srcs: ["aee.c"],
 }
 
+// libladder (28.11, Batch 1): the stub below answers "no backtrace" to the four calls the stock
+// MediaTek libraries make. The stock libladder of both bitnesses is back in the blob set
+// (vendor/xiaomi/emerald), so this module is disabled: an enabled cc_library writes an install
+// rule for /vendor/lib(64)/libladder.so even outside PRODUCT_PACKAGES and would collide with the
+// blob (kati duplicate rule).
 cc_library_shared {
     name: "libladder",
+    enabled: false,
     vendor: true,
     srcs: ["libladder.cpp"],
 }
