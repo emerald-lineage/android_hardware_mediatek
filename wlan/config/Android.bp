@@ -8,6 +8,12 @@ prebuilt_etc {
     src: "wpa_supplicant.conf",
     sub_dir: "wifi",
     vendor: true,
+    // B99: на emerald /vendor/etc/wifi/wpa_supplicant.conf приходит стоковым блобом из 305
+    // (device/xiaomi/emerald/proprietary-files.txt, MAKE_COPY_RULE_ONLY) — образ раздела должен
+    // совпадать с проверенным B89. Модуль апстрима ставит тот же путь, kati падает на
+    // «overriding commands for target …/vendor/etc/wifi/wpa_supplicant.conf»; содержимое отличается
+    // одной строкой (beacon_prot=1). Выключаем модуль, файл остаётся за блобом (workflow 3.3).
+    enabled: false,
     licenses: [
         "external_wpa_supplicant_8_license",
     ],
