@@ -11,14 +11,15 @@ package {
 
 cc_defaults {
     name: "android.hardware.boot-service_mediatek_common",
-    relative_install_path: "hw",
     defaults: ["libboot_control_defaults"],
+    relative_install_path: "hw",
     srcs: [
         "main.cpp",
         "BootControl.cpp",
         "MtkBootRegionControl.cpp",
         "emmc-bootpart.cpp",
         "ufs-bsg.cpp",
+        "ufs-ioctl.cpp",
     ],
 }
 
@@ -38,9 +39,6 @@ cc_binary {
         "android.hardware.boot-V1-ndk",
         "libbase",
         "libboot_control",
-    ],
-    header_libs: [
-        "device_kernel_headers"
     ],
 
     vintf_fragment_modules: [
@@ -63,9 +61,6 @@ cc_binary {
     ],
     static_libs: [
         "libboot_control",
-    ],
-    header_libs: [
-        "device_kernel_headers"
     ],
 }
 
